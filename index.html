@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Proyecto Final - Simulador Ecommerce Tecnología</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <!-- Librería externa para reemplazar alert/prompt/confirm -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <header class="container">
+    <h1>Simulador Ecommerce - Tecnología</h1>
+    <p class="subtitle">
+      Elegí tus productos, ajustá cantidades y simulá el flujo completo de compra.
+    </p>
+  </header>
+
+  <main class="container grid">
+    <!-- Catálogo -->
+    <section>
+      <h2>Catálogo</h2>
+      <p class="subtitle">Productos cargados de forma asíncrona desde un archivo JSON.</p>
+      <div id="catalogo" class="cards"></div>
+    </section>
+
+    <!-- Carrito + Checkout -->
+    <section>
+      <h2>Tu carrito</h2>
+
+      <div id="mensajes" class="mensajes" role="status" aria-live="polite"></div>
+
+      <table class="table" id="tablaCarrito" aria-describedby="resumenTotales">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th class="num">Precio</th>
+            <th class="num">Cant.</th>
+            <th class="num">Subtotal</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="carritoBody">
+          <!-- filas dinámicas -->
+        </tbody>
+      </table>
+
+      <div id="resumenTotales" class="totales">
+        <p><strong>Subtotal:</strong> <span id="subtotal">$0</span></p>
+        <p><strong>IVA (22%):</strong> <span id="iva">$0</span></p>
+        <p class="total"><strong>Total:</strong> <span id="total">$0</span></p>
+      </div>
+
+      <!-- Formulario de datos del cliente (con datos precargados) -->
+      <form id="formCheckout" class="form">
+        <h3>Datos del cliente</h3>
+
+        <div class="form-row">
+          <label for="nombre">Nombre y apellido</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            value="Jonathan Silvera"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <label for="email">Correo electrónico</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value="jona.silvera@gmail.com"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <label for="direccion">Dirección de envío</label>
+          <input
+            type="text"
+            id="direccion"
+            name="direccion"
+            value="Av. De Ejemplo 1234"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <label for="metodoPago">Método de pago</label>
+          <select id="metodoPago" name="metodoPago">
+            <option value="tarjeta">Tarjeta de crédito</option>
+            <option value="debito">Tarjeta de débito</option>
+            <option value="transferencia">Transferencia bancaria</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button id="btnVaciar" class="btn secundario" type="button">
+            Vaciar carrito
+          </button>
+          <button id="btnFinalizar" class="btn primario" type="submit">
+            Finalizar compra
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="container">
+    <small>IVA aplicado automáticamente al 22% (UY).</small>
+  </footer>
+
+  <script defer src="./js/app.js"></script>
+</body>
+</html>

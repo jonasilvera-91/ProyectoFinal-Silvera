@@ -1,0 +1,7 @@
+[
+  { "id": 1, "nombre": "Mouse inalámbrico",   "precio": 450 },
+  { "id": 2, "nombre": "Teclado mecánico",    "precio": 1200 },
+  { "id": 3, "nombre": "Auriculares Bluetooth","precio": 980 },
+  { "id": 4, "nombre": "Monitor LED 24\"",    "precio": 5600 },
+  { "id": 5, "nombre": "Pendrive 64GB",       "precio": 400 }
+]
